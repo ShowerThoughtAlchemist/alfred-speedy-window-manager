@@ -4,6 +4,8 @@ Arrange, fill, switch and move windows across displays
 
 [⤓ Download the latest release](https://github.com/ShowerThoughtAlchemist/alfred-speedy-window-manager/releases/latest)
 
+Built with Claude. It's all plain source, so you can read every line.
+
 ## Setup
 
 Turn on Alfred in System Settings → Privacy & Security → Accessibility.
