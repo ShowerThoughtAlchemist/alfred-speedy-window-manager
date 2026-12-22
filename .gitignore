@@ -1,0 +1,6 @@
+dist/
+build/
+tests/tmp/
+.DS_Store
+# Big video files stay out of git
+videos/

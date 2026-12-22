@@ -1,0 +1,4 @@
+{"rect":{"x":960,"y":25,"w":960,"h":1055},"keepWidth":false,"label":"right","others":[
+{"pid":101,"app":"Safari","X":100,"Y":50,"W":800,"H":600,"here":true},
+{"pid":102,"app":"Notes","X":200,"Y":80,"W":700,"H":500,"here":true},
+{"pid":103,"app":"Mail","X":2100,"Y":60,"W":900,"H":700,"here":false}]}

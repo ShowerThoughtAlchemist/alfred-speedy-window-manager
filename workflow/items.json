@@ -1,0 +1,585 @@
+{
+ "items": [
+  {
+   "title": "Left Half  (l)",
+   "subtitle": "The window behind fills the right half (⌘: choose the window · ⌥: no fill)",
+   "arg": "left-half",
+   "match": "l Left Half",
+   "autocomplete": "l",
+   "icon": {
+    "path": "icons/left-half.png"
+   }
+  },
+  {
+   "title": "Right Half  (r)",
+   "subtitle": "The window behind fills the left half (⌘: choose the window · ⌥: no fill)",
+   "arg": "right-half",
+   "match": "r Right Half",
+   "autocomplete": "r",
+   "icon": {
+    "path": "icons/right-half.png"
+   }
+  },
+  {
+   "title": "Centre  (c)",
+   "subtitle": "Centre the window, same size",
+   "arg": "center",
+   "match": "c Centre",
+   "autocomplete": "c",
+   "icon": {
+    "path": "icons/center.png"
+   }
+  },
+  {
+   "title": "Maximise  (max)",
+   "subtitle": "Fill the screen",
+   "arg": "maximize",
+   "match": "max Maximise maximise full screen",
+   "icon": {
+    "path": "icons/maximize.png"
+   },
+   "autocomplete": "max"
+  },
+  {
+   "title": "Move to Other Display  (md = move display)",
+   "subtitle": "The window behind fills this display (⌥: it stays put). Add a layout code: md l, mdr ltt",
+   "arg": "display:other",
+   "match": "md Move to Other Display",
+   "autocomplete": "md",
+   "icon": {
+    "path": "icons/md.png"
+   }
+  },
+  {
+   "title": "Move to Left Display  (mdl = move display left)",
+   "subtitle": "The window behind fills this display (⌥: it stays put). Add a layout code: md l, mdr ltt",
+   "arg": "display:left",
+   "match": "mdl Move to Left Display",
+   "autocomplete": "mdl",
+   "icon": {
+    "path": "icons/md-left.png"
+   }
+  },
+  {
+   "title": "Move to Right Display  (mdr = move display right)",
+   "subtitle": "The window behind fills this display (⌥: it stays put). Add a layout code: md l, mdr ltt",
+   "arg": "display:right",
+   "match": "mdr Move to Right Display",
+   "autocomplete": "mdr",
+   "icon": {
+    "path": "icons/md-right.png"
+   }
+  },
+  {
+   "title": "Move to Display Above  (mdu = move display up)",
+   "subtitle": "The window behind fills this display (⌥: it stays put). Add a layout code: md l, mdr ltt",
+   "arg": "display:up",
+   "match": "mdu Move to Display Above",
+   "autocomplete": "mdu",
+   "icon": {
+    "path": "icons/md-up.png"
+   }
+  },
+  {
+   "title": "Move to Display Below  (mdd = move display down)",
+   "subtitle": "The window behind fills this display (⌥: it stays put). Add a layout code: md l, mdr ltt",
+   "arg": "display:down",
+   "match": "mdd Move to Display Below",
+   "autocomplete": "mdd",
+   "icon": {
+    "path": "icons/md-down.png"
+   }
+  },
+  {
+   "title": "Move Visible Windows to Other Display  (mdv = move display, visible)",
+   "subtitle": "Every window you can see here moves, layout scaled to fit; windows already there stay underneath",
+   "arg": "group:visible",
+   "match": "mdv move visible windows other display top layer all",
+   "autocomplete": "mdv",
+   "icon": {
+    "path": "icons/mdv.png"
+   }
+  },
+  {
+   "title": "Swap Visible Windows with Other Display  (mdvs = move display, visible, swap)",
+   "subtitle": "Your visible windows go there and its visible windows come here, each keeping its layout",
+   "arg": "group:visible-swap",
+   "match": "mdvs swap visible windows other display exchange screens trade switch",
+   "autocomplete": "mdvs",
+   "icon": {
+    "path": "icons/mdvs.png"
+   }
+  },
+  {
+   "title": "Move Visible Windows, Minimise Theirs  (mdvm = move display, visible, minimise)",
+   "subtitle": "Your visible windows go there; the windows visible there go to the Dock",
+   "arg": "group:visible-min",
+   "match": "mdvm move visible windows minimise minimize other display dock",
+   "autocomplete": "mdvm",
+   "icon": {
+    "path": "icons/mdvm.png"
+   }
+  },
+  {
+   "title": "Move All Windows to Other Display  (mda = move display, all)",
+   "subtitle": "Every window on this display moves, layout scaled to fit; windows already there stay underneath",
+   "arg": "group:all",
+   "match": "mda move all windows other display everything",
+   "autocomplete": "mda",
+   "icon": {
+    "path": "icons/mda.png"
+   }
+  },
+  {
+   "title": "Swap All Windows with Other Display  (mdas = move display, all, swap)",
+   "subtitle": "Every window here goes there and every window there comes here, each keeping its layout",
+   "arg": "group:all-swap",
+   "match": "mdas swap all windows other display exchange everything screens trade switch",
+   "autocomplete": "mdas",
+   "icon": {
+    "path": "icons/mdas.png"
+   }
+  },
+  {
+   "title": "Move All Windows, Minimise Theirs  (mdam = move display, all, minimise)",
+   "subtitle": "Every window here moves there; every window already there goes to the Dock",
+   "arg": "group:all-min",
+   "match": "mdam move all windows minimise minimize other display dock everything",
+   "autocomplete": "mdam",
+   "icon": {
+    "path": "icons/mdam.png"
+   }
+  },
+  {
+   "title": "First Third  (ft)",
+   "subtitle": "The window behind fills the right two thirds (⌘: choose the window · ⌥: no fill)",
+   "arg": "first-third",
+   "match": "ft First Third",
+   "autocomplete": "ft",
+   "icon": {
+    "path": "icons/first-third.png"
+   }
+  },
+  {
+   "title": "First Two Thirds  (ftt)",
+   "subtitle": "The window behind fills the last third (⌘: choose the window · ⌥: no fill)",
+   "arg": "first-two-thirds",
+   "match": "ftt First Two Thirds",
+   "autocomplete": "ftt",
+   "icon": {
+    "path": "icons/first-two-thirds.png"
+   }
+  },
+  {
+   "title": "Centre Third  (ct)",
+   "subtitle": "The window behind fills the right side, the next one the left (⌘: choose the window · ⌥: no fill)",
+   "arg": "center-third",
+   "match": "ct Centre Third",
+   "autocomplete": "ct",
+   "icon": {
+    "path": "icons/center-third.png"
+   }
+  },
+  {
+   "title": "Centre Two Thirds  (ctt)",
+   "subtitle": "The window behind fills the right side, the next one the left (⌘: choose the window · ⌥: no fill)",
+   "arg": "center-two-thirds",
+   "match": "ctt Centre Two Thirds",
+   "autocomplete": "ctt",
+   "icon": {
+    "path": "icons/center-two-thirds.png"
+   }
+  },
+  {
+   "title": "Last Third  (lt)",
+   "subtitle": "The window behind fills the left two thirds (⌘: choose the window · ⌥: no fill)",
+   "arg": "last-third",
+   "match": "lt Last Third",
+   "autocomplete": "lt",
+   "icon": {
+    "path": "icons/last-third.png"
+   }
+  },
+  {
+   "title": "Last Two Thirds  (ltt)",
+   "subtitle": "The window behind fills the first third (⌘: choose the window · ⌥: no fill)",
+   "arg": "last-two-thirds",
+   "match": "ltt Last Two Thirds",
+   "autocomplete": "ltt",
+   "icon": {
+    "path": "icons/last-two-thirds.png"
+   }
+  },
+  {
+   "title": "Top Left  (tl)",
+   "subtitle": "Top-left quarter",
+   "arg": "top-left",
+   "match": "tl Top Left",
+   "autocomplete": "tl",
+   "icon": {
+    "path": "icons/top-left.png"
+   }
+  },
+  {
+   "title": "Top Right  (tr)",
+   "subtitle": "Top-right quarter",
+   "arg": "top-right",
+   "match": "tr Top Right",
+   "autocomplete": "tr",
+   "icon": {
+    "path": "icons/top-right.png"
+   }
+  },
+  {
+   "title": "Bottom Left  (bl)",
+   "subtitle": "Bottom-left quarter",
+   "arg": "bottom-left",
+   "match": "bl Bottom Left",
+   "autocomplete": "bl",
+   "icon": {
+    "path": "icons/bottom-left.png"
+   }
+  },
+  {
+   "title": "Bottom Right  (br)",
+   "subtitle": "Bottom-right quarter",
+   "arg": "bottom-right",
+   "match": "br Bottom Right",
+   "autocomplete": "br",
+   "icon": {
+    "path": "icons/bottom-right.png"
+   }
+  },
+  {
+   "title": "Next Display  (nd)",
+   "subtitle": "Next display, same relative place and size",
+   "arg": "next-display",
+   "match": "nd Next Display",
+   "autocomplete": "nd",
+   "icon": {
+    "path": "icons/next-display.png"
+   }
+  },
+  {
+   "title": "Previous Display  (pd)",
+   "subtitle": "Previous display, same relative place and size",
+   "arg": "previous-display",
+   "match": "pd Previous Display",
+   "autocomplete": "pd",
+   "icon": {
+    "path": "icons/previous-display.png"
+   }
+  },
+  {
+   "title": "Almost Maximise  (am)",
+   "subtitle": "90% of the screen, centred",
+   "arg": "almost-maximize",
+   "match": "am Almost Maximise",
+   "autocomplete": "am",
+   "icon": {
+    "path": "icons/almost-maximize.png"
+   }
+  },
+  {
+   "title": "Maximise Height  (mh)",
+   "subtitle": "Full height, same width and place",
+   "arg": "maximize-height",
+   "match": "mh Maximise Height",
+   "autocomplete": "mh",
+   "icon": {
+    "path": "icons/maximize-height.png"
+   }
+  },
+  {
+   "title": "Left Quarter  (lq = left quarter)",
+   "subtitle": "The window behind fills the right three quarters (⌘: choose the window · ⌥: no fill)",
+   "arg": "first-fourth",
+   "match": "lq Left Quarter first fourth",
+   "autocomplete": "lq",
+   "icon": {
+    "path": "icons/first-fourth.png"
+   }
+  },
+  {
+   "title": "Left Middle Quarter  (lqq = left, second quarter)",
+   "subtitle": "The window behind fills the right side, the next one the left (⌘: choose the window · ⌥: no fill)",
+   "arg": "second-fourth",
+   "match": "lqq Left Middle Quarter second fourth",
+   "autocomplete": "lqq",
+   "icon": {
+    "path": "icons/second-fourth.png"
+   }
+  },
+  {
+   "title": "Left Three Quarters  (lqqq = left, three quarters)",
+   "subtitle": "The window behind fills the right quarter (⌘: choose the window · ⌥: no fill)",
+   "arg": "first-three-fourths",
+   "match": "lqqq Left Three Quarters first fourths",
+   "autocomplete": "lqqq",
+   "icon": {
+    "path": "icons/first-three-fourths.png"
+   }
+  },
+  {
+   "title": "Right Quarter  (rq = right quarter)",
+   "subtitle": "The window behind fills the left three quarters (⌘: choose the window · ⌥: no fill)",
+   "arg": "last-fourth",
+   "match": "rq Right Quarter last fourth",
+   "autocomplete": "rq",
+   "icon": {
+    "path": "icons/last-fourth.png"
+   }
+  },
+  {
+   "title": "Right Middle Quarter  (rqq = right, second quarter)",
+   "subtitle": "The window behind fills the right side, the next one the left (⌘: choose the window · ⌥: no fill)",
+   "arg": "third-fourth",
+   "match": "rqq Right Middle Quarter third fourth",
+   "autocomplete": "rqq",
+   "icon": {
+    "path": "icons/third-fourth.png"
+   }
+  },
+  {
+   "title": "Right Three Quarters  (rqqq = right, three quarters)",
+   "subtitle": "The window behind fills the left quarter (⌘: choose the window · ⌥: no fill)",
+   "arg": "last-three-fourths",
+   "match": "rqqq Right Three Quarters last fourths",
+   "autocomplete": "rqqq",
+   "icon": {
+    "path": "icons/last-three-fourths.png"
+   }
+  },
+  {
+   "title": "Top Half",
+   "subtitle": "The window behind fills the bottom half (⌘: choose the window · ⌥: no fill)",
+   "arg": "top-half",
+   "match": "Top Half",
+   "icon": {
+    "path": "icons/top-half.png"
+   }
+  },
+  {
+   "title": "Bottom Half",
+   "subtitle": "The window behind fills the top half (⌘: choose the window · ⌥: no fill)",
+   "arg": "bottom-half",
+   "match": "Bottom Half",
+   "icon": {
+    "path": "icons/bottom-half.png"
+   }
+  },
+  {
+   "title": "Top Half, Keep Width  (up)",
+   "subtitle": "The window behind fills the bottom half, same width (⌘: choose the window · ⌥: no fill)",
+   "arg": "vhalf:top",
+   "match": "up Top Half, Keep Width vhalf:top",
+   "autocomplete": "up",
+   "icon": {
+    "path": "icons/vhalf-top.png"
+   }
+  },
+  {
+   "title": "Bottom Half, Keep Width  (dwn = down)",
+   "subtitle": "The window behind fills the top half, same width (⌘: choose the window · ⌥: no fill)",
+   "arg": "vhalf:bottom",
+   "match": "dwn Bottom Half, Keep Width vhalf:bottom",
+   "autocomplete": "dwn",
+   "icon": {
+    "path": "icons/vhalf-bottom.png"
+   }
+  },
+  {
+   "title": "Centre Half",
+   "subtitle": "The window behind fills the right side, the next one the left (⌘: choose the window · ⌥: no fill)",
+   "arg": "center-half",
+   "match": "Centre Half",
+   "icon": {
+    "path": "icons/center-half.png"
+   }
+  },
+  {
+   "title": "Top Left Sixth",
+   "subtitle": "Top left sixth",
+   "arg": "top-left-sixth",
+   "match": "Top Left Sixth",
+   "icon": {
+    "path": "icons/top-left-sixth.png"
+   }
+  },
+  {
+   "title": "Top Centre Sixth",
+   "subtitle": "Top centre sixth",
+   "arg": "top-center-sixth",
+   "match": "Top Centre Sixth",
+   "icon": {
+    "path": "icons/top-center-sixth.png"
+   }
+  },
+  {
+   "title": "Top Right Sixth",
+   "subtitle": "Top right sixth",
+   "arg": "top-right-sixth",
+   "match": "Top Right Sixth",
+   "icon": {
+    "path": "icons/top-right-sixth.png"
+   }
+  },
+  {
+   "title": "Bottom Left Sixth",
+   "subtitle": "Bottom left sixth",
+   "arg": "bottom-left-sixth",
+   "match": "Bottom Left Sixth",
+   "icon": {
+    "path": "icons/bottom-left-sixth.png"
+   }
+  },
+  {
+   "title": "Bottom Centre Sixth",
+   "subtitle": "Bottom centre sixth",
+   "arg": "bottom-center-sixth",
+   "match": "Bottom Centre Sixth",
+   "icon": {
+    "path": "icons/bottom-center-sixth.png"
+   }
+  },
+  {
+   "title": "Bottom Right Sixth",
+   "subtitle": "Bottom right sixth",
+   "arg": "bottom-right-sixth",
+   "match": "Bottom Right Sixth",
+   "icon": {
+    "path": "icons/bottom-right-sixth.png"
+   }
+  },
+  {
+   "title": "Minimise",
+   "subtitle": "Send the window to the Dock",
+   "arg": "minimize",
+   "match": "Minimise minimise dock hide",
+   "icon": {
+    "path": "icons/minimize.png"
+   }
+  },
+  {
+   "title": "View Minimised Windows  (vm)",
+   "subtitle": "Lists your minimised windows; add a name to filter (vm mail). Return brings one back",
+   "arg": "",
+   "valid": false,
+   "match": "vm view minimised windows bring back unminimise reopen dock",
+   "autocomplete": "vm ",
+   "icon": {
+    "path": "icons/vm.png"
+   }
+  },
+  {
+   "title": "Smaller",
+   "subtitle": "30 px smaller; edges against the screen stay put",
+   "arg": "smaller",
+   "match": "smaller make shrink",
+   "icon": {
+    "path": "icons/smaller.png"
+   }
+  },
+  {
+   "title": "Bigger",
+   "subtitle": "30 px bigger; edges against the screen stay put",
+   "arg": "larger",
+   "match": "bigger larger make grow",
+   "icon": {
+    "path": "icons/larger.png"
+   }
+  },
+  {
+   "title": "Centre Prominently  (cp)",
+   "subtitle": "Centred, a little above the middle",
+   "arg": "center-prominently",
+   "match": "cp Centre Prominently",
+   "icon": {
+    "path": "icons/center-prominently.png"
+   },
+   "autocomplete": "cp"
+  },
+  {
+   "title": "Undo",
+   "subtitle": "Put back every window the last action moved",
+   "arg": "undo",
+   "match": "Undo restore back revert",
+   "icon": {
+    "path": "icons/undo.png"
+   }
+  },
+  {
+   "title": "Move Left",
+   "subtitle": "To the left edge, same size",
+   "arg": "move-left",
+   "match": "Move Left",
+   "icon": {
+    "path": "icons/move-left.png"
+   }
+  },
+  {
+   "title": "Move Right",
+   "subtitle": "To the right edge, same size",
+   "arg": "move-right",
+   "match": "Move Right",
+   "icon": {
+    "path": "icons/move-right.png"
+   }
+  },
+  {
+   "title": "Move Up",
+   "subtitle": "To the top edge, same size",
+   "arg": "move-up",
+   "match": "Move Up",
+   "icon": {
+    "path": "icons/move-up.png"
+   }
+  },
+  {
+   "title": "Move Down",
+   "subtitle": "To the bottom edge, same size",
+   "arg": "move-down",
+   "match": "Move Down",
+   "icon": {
+    "path": "icons/move-down.png"
+   }
+  },
+  {
+   "title": "Tile All Windows",
+   "subtitle": "Every window on this display in a grid",
+   "arg": "tile-all",
+   "match": "Tile All Windows",
+   "icon": {
+    "path": "icons/tile-all.png"
+   }
+  },
+  {
+   "title": "Cascade All Windows",
+   "subtitle": "Fan out every window on this display",
+   "arg": "cascade-all",
+   "match": "Cascade All Windows",
+   "icon": {
+    "path": "icons/cascade-all.png"
+   }
+  },
+  {
+   "title": "Cascade Active App",
+   "subtitle": "Fan out this app's windows on this display",
+   "arg": "cascade-active-app",
+   "match": "Cascade Active App",
+   "icon": {
+    "path": "icons/cascade-active-app.png"
+   }
+  },
+  {
+   "title": "Help: All Commands  (?)",
+   "subtitle": "Opens the User Guide: every code, with pictures",
+   "arg": "help",
+   "match": "? help commands codes guide",
+   "autocomplete": "?",
+   "icon": {
+    "path": "icons/help.png"
+   }
+  }
+ ]
+}

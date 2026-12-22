@@ -1,0 +1,82 @@
+#!/bin/zsh -f
+# Speedy Window Manager launcher.
+# Runs the compiled wmtool from Alfred's workflow data folder. On first run, or when wmtool.swift
+# has changed, it compiles the source with swiftc first. Nothing is downloaded or installed.
+
+src="${0:A:h}/wmtool.swift"
+data="${alfred_workflow_data:-$HOME/Library/Application Support/Alfred/Workflow Data/com.showerthoughtalchemist.speedy-window-manager}"
+bin="$data/wmtool"
+
+# Fast path: the binary carries the source's timestamp, so any change to the source means a rebuild.
+if [[ -x $bin && ! $src -nt $bin && ! $src -ot $bin ]]; then exec "$bin" "$@"; fi
+
+# Script filters (the lists) can show a message in Alfred; actions can't.
+filter=0
+case $1 in list|pick|display-list|switch-list) filter=1 ;; esac
+say() { # rerun-seconds title subtitle
+  (( filter )) && printf '{"rerun":%s,"items":[{"title":"%s","subtitle":"%s","valid":false}]}\n' "$1" "$2" "$3"
+  return 0
+}
+
+if ! /usr/bin/xcode-select -p >/dev/null 2>&1; then
+  say 0 "Speedy Window Manager needs Apple's Command Line Tools" "Open Terminal and run: xcode-select --install. Then try again."
+  exit 1
+fi
+
+mkdir -p "$data"
+lock="$data/compile.lock" log="$data/compile.log" failed="$data/compile.failed"
+
+compile() {
+  # If Xcode is installed but its licence hasn't been accepted, xcrun refuses; the Command Line Tools still work.
+  # Swift 5 language mode is pinned so a toolchain that defaults to Swift 6 still compiles it.
+  local clt=/Library/Developer/CommandLineTools tmp="$bin.$$.tmp"
+  local opts=(-swift-version 5 -O -o "$tmp" "$src")
+  if /usr/bin/xcrun swiftc $opts >"$log" 2>&1 ||
+     { [[ -x $clt/usr/bin/swiftc ]] && DEVELOPER_DIR=$clt /usr/bin/xcrun swiftc $opts >>"$log" 2>&1; }; then
+    touch -r "$src" "$tmp" && mv -f "$tmp" "$bin" && rm -f "$failed"
+  else
+    rm -f "$tmp"; touch -r "$src" "$log"; : >"$failed"
+  fi
+  rm -rf "$lock"
+}
+
+# A compile holds the lock with its process ID inside. The lock is free when there is none, when that process
+# has stopped (Alfred ends a list's script when you keep typing or close Alfred, which can take the compile
+# with it), or when it's over two minutes old.
+lock_free() {
+  [[ -d $lock ]] || return 0
+  local pid; [[ -r $lock/pid ]] && pid=$(<$lock/pid)
+  if [[ -n $pid ]] && ! kill -0 $pid 2>/dev/null || [[ -n $(find "$lock" -maxdepth 0 -mmin +2 2>/dev/null) ]]; then
+    rm -rf "$lock"
+    return 0
+  fi
+  return 1
+}
+take_lock() { lock_free && mkdir "$lock" 2>/dev/null }
+stale() { [[ ! -x $bin || $src -nt $bin || $src -ot $bin ]] }
+
+# A failed compile of this same source: say so instead of retrying on every keystroke.
+if [[ -e $failed && ! $src -nt $log && ! $src -ot $log ]]; then
+  say 0 "Speedy Window Manager couldn't compile" "See $log"
+  exit 1
+fi
+
+if (( filter )); then
+  # Compile in the background, shielded from the signals Alfred sends when it ends this script, and let Alfred
+  # re-run the list every second until it's ready.
+  if take_lock; then
+    ( trap '' HUP INT TERM; compile ) >/dev/null 2>&1 </dev/null &!
+    { print $! >"$lock/pid" } 2>/dev/null # unless it has already finished
+  fi
+  say 1 "Setting up Speedy Window Manager…" "Compiling on this Mac. This takes about 10 to 20 seconds, once."
+  exit 0
+fi
+
+# Actions compile now, or wait for the compile that's running. If that one stopped before it finished, the binary
+# is still out of date, so they compile it themselves instead of quietly running an old build.
+if take_lock || { for i in {1..300}; do lock_free && break; sleep 0.2; done; stale && take_lock }; then
+  print $$ >"$lock/pid"
+  compile
+fi
+[[ -x $bin ]] && exec "$bin" "$@"
+exit 1
