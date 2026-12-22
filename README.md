@@ -1,63 +1,48 @@
-# Speedy Window Manager for Alfred
+# <img src='workflow/icon.png' width='45' align='center' alt='icon'> Speedy Window Manager Alfred Workflow
 
-An [Alfred](https://www.alfredapp.com) workflow that moves and sizes windows with short codes. Type `wm l` and the active window takes the left half. The window directly behind it slides into the right half, and every other window stays where it is. Nothing runs in the background.
+Arrange, fill, switch and move windows across displays
 
-![Animated example of two overlapping windows moving into halves, then thirds, and back](docs/demo.gif)
+[⤓ Download the latest release](https://github.com/ShowerThoughtAlchemist/alfred-speedy-window-manager/releases/latest)
 
-Try it with two windows. Run `wm l` in Alfred for an even split, then `wm ftt` to give the front window two thirds of the display. Run `wm undo` twice to return to your original layout.
+## Setup
 
-## What it does
+Turn on Alfred in System Settings → Privacy & Security → Accessibility.
 
-- **Layouts from short codes:** halves, thirds, two thirds, quarters, corners, sixths, centre, maximise and more.
-- **Fill:** when a layout leaves a gap, the window directly behind fills it. Middle layouts fill both sides.
-- **Displays:** `wm md` sends the window to another display, with or without a layout (`wm md l`). `wm mdas` swaps every window between your two displays.
-- **Switch:** `ws` brings any window to the front without moving it.
-- **Undo:** puts back every window the last action moved, up to 20 steps.
-- **Alfred Remote:** a page of tiles for your iPhone or iPad.
+The first time you type `wm`, Alfred shows "Setting up Speedy Window Manager…" for 10 to 20 seconds while the workflow compiles its tool. This needs Apple's Command Line Tools. If they're missing, the workflow tells you. To install them:
 
-It talks to windows directly through macOS Accessibility, so moves feel instant. The `wm` list answers in about 6 ms per keystroke.
+```
+xcode-select --install
+```
 
-## Requirements
+You also need macOS 14 Sonoma or later, and [Alfred](https://www.alfredapp.com) 5 or later with the Powerpack.
 
-- macOS 14 Sonoma or later
-- [Alfred](https://www.alfredapp.com) 5 or later with the Powerpack
-- Accessibility access for Alfred: System Settings › Privacy & Security › Accessibility › turn on Alfred
-- Apple's Command Line Tools, to compile the tool on first run. If they're missing, the workflow tells you. To install them:
+## Usage
 
-  ```
-  xcode-select --install
-  ```
+Arrange the active window with a short code via the `wm` keyword. The window directly behind fills the space left over, and every other window stays where it is.
 
-## Install and first run
+![Two overlapping windows moving into halves, then thirds, and back](docs/demo.gif)
 
-1. Download `Speedy-Window-Manager.alfredworkflow` from the [latest release](https://github.com/ShowerThoughtAlchemist/alfred-speedy-window-manager/releases/latest).
-2. Double-click it and click **Import** in Alfred.
-3. Type `wm`. The first time, Alfred shows "Setting up Speedy Window Manager…" for 10 to 20 seconds while the tool compiles. After that it starts at once.
+* <kbd>↩&#xFE0E;</kbd> Place the window and fill the gap.
+* <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> Choose which window fills the gap.
+* <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd> Move only the active window, the same as `wp`.
 
-The workflow ships as Swift source, not a prebuilt program, so there's nothing unsigned to trust and you can read every line. Nothing is downloaded at run time. The compiled tool lives in Alfred's workflow data folder and is rebuilt only when the workflow is updated.
+Try it with two windows. Run `wm l` for an even split, then `wm ftt` to give the front window two thirds of the display. Run `wm undo` twice to return to your original layout.
 
-## `wm`, `wp`, `ws` and `md`
+Push only the active window into place with the `wp` keyword. It takes the same codes, and nothing fills the gap.
 
-The keywords stand for **w**indow **m**ove, **w**indow **p**ush and **w**indow **s**witch. `md` is **m**ove **d**isplay.
+Search your other windows and bring one to the front via the `ws` keyword. It stays where it is, so `wm` or `wp` straight after acts on it.
 
-| Type | What moves | Everyone else |
-|---|---|---|
-| `wm` + code | The active window goes to that spot | The window directly behind fills the gap |
-| `wp` + code | Only the active window ("push") | Stays put |
-| `ws` | Nothing: the window you pick comes to the front and becomes active | Stays put |
-| `wm md` | The active window goes to another display | The window behind fills the display you left |
+Send the active window to another display with `wm md`, or add a code to choose its layout there (`wm md l`). `wm mdas` swaps every window between your two displays.
 
-In `wm`, the key you press with Return changes what happens:
+Put back every window the last action moved with `wm undo`, up to 20 steps.
 
-- **Return:** place the window and fill the gap.
-- **⌘Return:** choose which window fills the gap from a list. With only one other window on the display, it fills straight away.
-- **⌥Return:** move only the active window, the same as `wp`.
+Open the [User Guide](docs/User-Guide.md) from Alfred with `wm ?` or `wm help`.
 
-A common pattern: `ws` to bring a buried window forward, then `wm` or `wp` to put it in place.
+Options for three or more displays, Stage Manager, the Dock and windows that won't fit are in the [Workflow’s Configuration](https://www.alfredapp.com/help/workflows/user-configuration/).
 
 ## Quick reference
 
-Type `wm`, a space and the code. Type `wm ?` (or `wm help`) to open the [User Guide](docs/User-Guide.md) from Alfred. Where a code's letters aren't simply the initials of its name, Alfred spells them out in brackets, e.g. `(mdvs = move display, visible, swap)`. The User Guide has [the pattern behind the codes](docs/User-Guide.md#the-pattern-behind-the-codes).
+Type `wm`, a space and the code. The keywords stand for **w**indow **m**ove, **w**indow **p**ush and **w**indow **s**witch, and `md` is **m**ove **d**isplay. Where a code's letters aren't simply the initials of its name, Alfred spells them out in brackets, e.g. `(mdvs = move display, visible, swap)`. The User Guide has [the pattern behind the codes](docs/User-Guide.md#the-pattern-behind-the-codes).
 
 | Type | The active window goes to | The gap is filled by |
 |---|---|---|
@@ -79,7 +64,7 @@ Type `wm`, a space and the code. Type `wm ?` (or `wm help`) to open the [User Gu
 | `wm md l`, `wm mdr ltt`… | Any layout code after `md`: that layout on the new display | The top window there takes the rest. The window behind fills the display you left |
 | `wm mdv` / `mdvs` / `mdvm` | Every window you can see on this display, layout scaled to fit | Windows you can see there: `mdv` leaves them underneath, `mdvs` swaps them over here, `mdvm` sends them to the Dock |
 | `wm mda` / `mdas` / `mdam` | Every window on this display, layout scaled to fit | Every window there: `mda` leaves them underneath, `mdas` swaps them over here (a full swap), `mdam` sends them to the Dock |
-| `wm vm` / `wm vm mail` | Lists minimised windows (add a word to filter by app or title). Return brings one back | – |
+| `wm vm` / `wm vm mail` | Lists minimised windows (add a word to filter by app or title). <kbd>↩&#xFE0E;</kbd> brings one back | – |
 | `wm undo` | Puts back every window the last action moved | – |
 | `wm top half` / `wm bottom half` | Top / bottom half, full width | The other half |
 | `wm centre half` | The middle half | Both sides\* |
@@ -167,7 +152,7 @@ Each action is one Undo step: the window you placed plus every window that fille
 
 ## Alfred Remote
 
-In Alfred's preferences, open the **Remote** tab, click **+** at the bottom of the page list and choose **Speedy Window Manager** under Workflows. The page is five tiles wide:
+In Alfred Preferences → Remote, click **+** at the bottom of the page list and choose **Speedy Window Manager** under Workflows. The page is five tiles wide:
 
 | Row | Tiles |
 |---|---|
@@ -177,23 +162,23 @@ In Alfred's preferences, open the **Remote** tab, click **+** at the bottom of t
 | Switch | Back 1 · Back 2 · Back 3 · Back 4 · Back 5 |
 | Whole screen | `c` · `am` · Maximise · Minimise · Unminimise |
 
-- Arrange and move tiles work like Return: the window behind fills the gap.
+- Arrange and move tiles work like <kbd>↩&#xFE0E;</kbd>: the window behind fills the gap.
 - Push tiles move only the active window.
 - **Back 1** brings forward the window you used before this one, so tapping it again flips between your last two windows. **Back 2** is the one before that, and so on.
 - **Unminimise** reopens the window you minimised last, or any minimised window.
 - A tile with nothing to act on plays the "nope" sound.
 - With three or more displays, the `md` tiles go to the next display, left to right, rather than opening a list on the Mac.
 
-## Settings
+## Workflow’s Configuration
 
-In Alfred, open the workflow and click **Configure Workflow**.
+Open the workflow in Alfred and click **Configure Workflow** to set these options.
 
 - **3+ displays** (on by default): with three or more displays, `wm md` shows a list of displays named Left, Right, Top and Bottom. Off: `wm md` moves to the next display, left to right. With two displays, `md` always goes straight to the other one.
 - **Stage Manager** (off by default): tick it if you use Stage Manager, so windows leave room for its strip of recent apps.
 - **Leave space for the Dock** (default: only when the Dock stays visible): macOS keeps the Dock's strip clear even when the Dock hides itself. By default, windows use that strip when the Dock hides, so they reach the edge of the screen. Choose Always to keep it clear, or Never to ignore the Dock.
 - **When it won't fit** (Give way a little, by default): some apps won't go below or above a certain size. When the window filling the gap can't fit, the window you placed can **give way a little** (up to the percentage below), **always give way**, or **keep my layout**, in which case the other window sits partly underneath yours.
 - **Give way up to (%)** (25 by default): how far the window you placed may end up from the size you asked for. 25 lets a half become anything from 37.5% to 62.5% of the screen.
-- **Faster picker (test)** (off by default): opens the ⌘ fill list and the display list through Alfred's own link instead of AppleScript.
+- **Faster picker (test)** (off by default): opens the <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> fill list and the display list through Alfred's own link instead of AppleScript.
 
 If you use [Rectangle](https://github.com/rxhanson/Rectangle) and have set a window gap there, Speedy Window Manager uses the same gap. Rectangle doesn't need to be installed or running.
 
@@ -202,11 +187,17 @@ If you use [Rectangle](https://github.com/rxhanson/Rectangle) and have set a win
 - Full-screen windows are left alone.
 - When a command can't act (no window in front, a full-screen window, an app that doesn't answer), you hear the "nope" sound. A line saying why goes to `trouble.log` in the workflow's cache folder (`~/Library/Caches/com.runningwithcrayons.Alfred/Workflow Data/com.showerthoughtalchemist.speedy-window-manager/`). It holds app names and window sizes only, and is handy to paste into a bug report.
 - If a sheet, popup or bubble is in front (a save dialog, a browser's address-bar list), the command acts on the window it belongs to.
-- `ws`, the ⌘ fill list and the Back tiles see windows on the current Space only.
-- Some apps set a minimum or maximum window size. When the window filling the gap can't fit, the window you placed gives way by up to 25% of its size, so a half may come out a little more or less than half. Past that, the other window sits partly underneath yours. Both are in Settings.
+- `ws`, the <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> fill list and the Back tiles see windows on the current Space only.
+- Some apps set a minimum or maximum window size. When the window filling the gap can't fit, the window you placed gives way by up to 25% of its size, so a half may come out a little more or less than half. Past that, the other window sits partly underneath yours. Both are in the Workflow’s Configuration.
 - A middle layout (`ct`, `ctt`, …) on a window that can't be that narrow keeps it centred.
-- ⌘ on a middle layout fills the right side from the list; the left side stays empty.
-- `wp` and ⌥ with `md` and a layout (`wp md l`): the display you left stays as it is, but the top window on the new display still takes the rest.
+- <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> on a middle layout fills the right side from the list; the left side stays empty.
+- `wp` and <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd> with `md` and a layout (`wp md l`): the display you left stays as it is, but the top window on the new display still takes the rest.
+
+## How it works
+
+The workflow ships as Swift source, not a prebuilt program, so there's nothing unsigned to trust and you can read every line. Nothing is downloaded at run time and nothing runs in the background. The compiled tool lives in Alfred's workflow data folder and is rebuilt only when the workflow is updated.
+
+It talks to windows directly through macOS Accessibility, so moves feel instant. The `wm` list answers in about 6 ms per keystroke.
 
 ## Build from source
 

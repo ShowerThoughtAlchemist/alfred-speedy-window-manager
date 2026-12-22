@@ -1,6 +1,6 @@
 # Speedy Window Manager: User Guide
 
-Type `wm`, a space, then a short code. Press Return. Type `wm ?` (or `wm help`) in Alfred to open this guide.
+Arrange the active window via the `wm` keyword: type `wm`, a space, then a short code, and press <kbd>↩&#xFE0E;</kbd>. Open this guide from Alfred with `wm ?` or `wm help`.
 
 ## Try a split screen
 
@@ -23,8 +23,8 @@ Open two windows. In Alfred, run `wm l` to put the front window on the left and 
 | `wm md l` | Send it to the left half of the other display. |
 | `ws` | Pick any window and bring it to the front. |
 | `wp tr` | Push only the active window to the top-right quarter. Nothing else moves. |
-| ⌘Return | Choose which window fills the gap. |
-| ⌥Return | Place only this window, like `wp`. |
+| <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> | Choose which window fills the gap. |
+| <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd> | Place only this window, like `wp`. |
 | `wm undo` | Put back every window the last action moved. |
 
 On your phone, the Alfred Remote page has tiles for the most common layouts, pushes and display moves, plus Back tiles for switching. See [Alfred Remote](#alfred-remote).
@@ -47,7 +47,7 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 
 ## Every code
 
-"Fills the gap" means the window directly behind on that display moves into the space left over. Every other window stays where it is. Hold ⌘ to choose a different window.
+"Fills the gap" means the window directly behind on that display moves into the space left over. Every other window stays where it is. Press <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> to choose a different window.
 
 | Code | What moves where | What fills the gap |
 |---|---|---|
@@ -155,25 +155,29 @@ When a layout leaves one clean gap, the window directly behind on that display f
 
 Windows sit as high as they can. If a window can't reach as far down as its space goes, it stays at the top of that space, right under the menu bar or the window above it. Any space left over ends up at the bottom of the screen, never between two windows.
 
-**Growing into empty space.** Corners (`tl`, `bl`…) and sixths, and any layout with `wp` or ⌥ (where nothing fills the gap), stretch to meet the windows next to them instead of leaving a sliver. An edge only moves if there's a window that way and it's no more than a quarter of the screen away, so `bl` on an empty screen is still the bottom-left quarter.
+**Growing into empty space.** Corners (`tl`, `bl`…) and sixths, and any layout with `wp` or <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd> (where nothing fills the gap), stretch to meet the windows next to them instead of leaving a sliver. An edge only moves if there's a window that way and it's no more than a quarter of the screen away, so `bl` on an empty screen is still the bottom-left quarter.
 
-By default your window gives way by up to 25% of the size you asked for. Past that it stops, and the other window sits partly underneath it (or a gap is left). In Settings you can change the 25%, or pick **Always give way** or **Keep my layout** instead.
+By default your window gives way by up to 25% of the size you asked for. Past that it stops, and the other window sits partly underneath it (or a gap is left). In the Workflow’s Configuration you can change the 25%, or pick **Always give way** or **Keep my layout** instead.
 
 A window that can't be as narrow as a middle layout (`ct` on Alfred Preferences, say) stays centred where the layout would be.
 
 Middle layouts (`ct`, `ctt`, `lqq`, `rqq`, Centre Half) leave a gap on each side. The window directly behind takes the right side and the next one back takes the left. With only one other window on the display, it takes the right side.
 
-## The ⌘ and ⌥ modifiers
+## Modifiers
 
-Hold ⌘ (Command) when you press Return to choose the window that fills the gap:
+* <kbd>↩&#xFE0E;</kbd> Place the window and fill the gap.
+* <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> Choose which window fills the gap.
+* <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd> Move only the active window.
+
+With <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd>:
 
 - A list opens. This display's windows come first, then an "On Another Display" line, then the rest.
 - Each row shows the app, the window title, and where the window sits with its size (e.g. "left, 960×1055"), so look-alike windows such as several Terminals are easy to tell apart.
-- Pick one and press Return. Press Esc to leave the gap empty.
+- Pick one and press <kbd>↩&#xFE0E;</kbd>. Press <kbd>esc</kbd> to leave the gap empty.
 - With only one other window on this display, there's nothing to choose: it fills the gap straight away.
 - On a middle layout (`ct`, `ctt`, `lqq`, `rqq`, Centre Half), the list fills the right side. The left side stays empty.
 
-Hold ⌥ (Option) when you press Return:
+With <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd>:
 
 - With a layout code, only the front window moves. No fill.
 - With `md` and its friends, the window moves but the window behind it does not fill the old display. With a layout (`md l`), the top window on the new display still takes the rest.
@@ -186,11 +190,11 @@ A common pattern: `ws` to pick a window that's buried, then `wp` and a code to p
 
 ## Bringing back minimised windows
 
-Type `wm vm` to list every minimised window. Type more to filter by app or window title (`wm vm mail`). It works with any app: nothing is set up in advance, it reads the minimised windows of every running app each time. Press Return and that window comes back from the Dock as the active window. `wm minimise`, or the Minimise tile on the Remote page, sends a window there.
+Type `wm vm` to list every minimised window. Type more to filter by app or window title (`wm vm mail`). It works with any app: nothing is set up in advance, it reads the minimised windows of every running app each time. Press <kbd>↩&#xFE0E;</kbd> and that window comes back from the Dock as the active window. `wm minimise`, or the Minimise tile on the Remote page, sends a window there.
 
 ## The `ws` switcher
 
-Type `ws` to see your other windows. This display's windows come first, then a divider, then other displays. Type to filter by app or window title. Press Return to bring that window to the front. It stays where it is and becomes the active window, so `wm` or `wp` straight after acts on it.
+Search your other windows via the `ws` keyword. This display's windows come first, then a divider, then other displays. Type to filter by app or window title. Press <kbd>↩&#xFE0E;</kbd> to bring that window to the front. It stays where it is and becomes the active window, so `wm` or `wp` straight after acts on it.
 
 ## Moving between displays
 
@@ -246,7 +250,7 @@ Two things it handles for you:
 
 ## Alfred Remote
 
-Add the page in Alfred's preferences: **Remote** tab › **+** › Workflows › **Speedy Window Manager**.
+Add the page in Alfred Preferences → Remote → **+** → Workflows → **Speedy Window Manager**.
 
 ```
 ┌──────┬──────┬──────┬──────┬──────┐
@@ -268,15 +272,15 @@ Add the page in Alfred's preferences: **Remote** tab › **+** › Workflows ›
 - **Bottom row:** centre, almost maximise, maximise, minimise (to the Dock) and Unminimise, which reopens the window you minimised last (or any minimised window). If nothing is minimised, you hear the short "nope" sound.
 - **Back tiles** switch windows without moving them. Back 1 is the window you used before this one, so tapping it again flips between your last two windows. Back 2 is the one before that, and so on. If there's no window that far back, your Mac plays a short low "nope" sound.
 
-## Settings
+## Workflow’s Configuration
 
-Open the workflow in Alfred and click **Configure Workflow**.
+Open the workflow in Alfred and click **Configure Workflow** to set these options.
 
 - **3+ displays** (on by default): shows the display list for `wm md` when you have three or more displays. Off: `wm md` goes to the next display, left to right.
 - **Stage Manager** (off by default): tick it if you use Stage Manager, so windows leave room for its strip.
 - **Leave space for the Dock** (default: only when the Dock stays visible): macOS keeps the Dock's strip clear even when the Dock is set to hide. By default, windows use that strip when the Dock hides, so layouts reach the edge of the screen. Always keeps the strip clear; Never ignores the Dock.
 - **When it won't fit** (Give way a little, by default): what the window you placed does when the window filling the gap can't fit. **Give way a little** (up to the percentage below), **Always give way**, or **Keep my layout**, where the other window sits partly underneath yours.
 - **Give way up to (%)** (25 by default): how far the window you placed may end up from the size you asked for. 25 lets a half become anything from 37.5% to 62.5% of the screen.
-- **Faster picker (test)** (off by default): opens the ⌘ fill list and the display list through Alfred's own link instead of AppleScript.
+- **Faster picker (test)** (off by default): opens the <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> fill list and the display list through Alfred's own link instead of AppleScript.
 
 If you use [Rectangle](https://github.com/rxhanson/Rectangle) and have set a window gap there, Speedy Window Manager uses the same gap. Rectangle doesn't need to be installed or running.

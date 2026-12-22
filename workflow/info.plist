@@ -1420,22 +1420,48 @@
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Type `wm` and a code to place the front window. The window behind fills the space left over. Type `wm ?` to see every code.
+	<string>## Setup
 
-- `wm l` / `wm r`: halves. `wm ft` `wm ct` `wm lt`: thirds. `wm ftt` `wm ctt` `wm ltt`: two thirds.
-- `wm lq` `wm lqq` `wm lqqq` (and `rq`…): quarters. `wm tl` `wm tr` `wm bl` `wm br`: corners.
-- `wm c`: centre. `wm cp`: centre prominently. `wm am`: almost maximise. `wm max`: maximise. `wm vm`: view minimised windows and bring one back.
-- `wm md`: move to another display; add a layout, e.g. `wm md l`. `mdl` `mdr` `mdu` `mdd` pick the side.
-- `wm undo`: put back every window the last action moved (up to 20 steps).
-- `wp` and a code: push only the active window there.
-- `ws`: bring any window to the front without moving it.
-- ⌘Return: choose which window fills the gap. ⌥Return: move only the front window, like `wp`.
+Turn on Alfred in System Settings → Privacy &amp; Security → Accessibility.
 
-First run compiles the tool on your Mac (about 10 to 20 seconds). You need Apple's Command Line Tools (`xcode-select --install`) and Accessibility access for Alfred.
+The first time you type `wm`, the workflow compiles its tool on your Mac, which takes 10 to 20 seconds. This needs Apple's Command Line Tools. If they're missing, run `xcode-select --install` in Terminal.
 
-Alfred Remote page: in Alfred's Remote tab, click + and choose Speedy Window Manager under Workflows. It has tiles to arrange, push, move to another display, undo, switch back (Back 1–5), centre, almost maximise, maximise, minimise and unminimise.
+## Usage
 
-Window layouts are based on Rectangle by Ryan Hanson (MIT).</string>
+Arrange the active window with a short code via the `wm` keyword. The window directly behind fills the space left over.
+
+* &lt;kbd&gt;↩&lt;/kbd&gt; Place the window and fill the gap.
+* &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Choose which window fills the gap.
+* &lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Move only the active window, the same as `wp`.
+
+These are the most useful codes. See them all with `wm ?`.
+
+* Halves: `l` `r`
+* Thirds: `ft` `ct` `lt`
+* Two thirds: `ftt` `ctt` `ltt`
+* Quarters: `lq` `lqq` `lqqq` `rq` `rqq` `rqqq`
+* Corners: `tl` `tr` `bl` `br`
+* Centre: `c`, or `cp` for a little above the middle
+* Maximise: `max`, or `am` for almost full screen
+* Minimised windows: `vm` lists them, so you can bring one back
+
+Push only the active window into place with the `wp` keyword. It takes the same codes, and nothing fills the gap.
+
+Search your other windows and bring one to the front via the `ws` keyword. It stays where it is.
+
+Send the active window to another display with `wm md`, or add a code to choose its layout there (`wm md l`). `mdl` `mdr` `mdu` `mdd` pick the display on that side. `wm mdas` swaps every window between your two displays.
+
+Put back every window the last action moved with `wm undo`, up to 20 steps.
+
+Options for three or more displays, Stage Manager, the Dock and windows that won't fit are in the [Workflow’s Configuration](https://www.alfredapp.com/help/workflows/user-configuration/).
+
+## Alfred Remote
+
+In Alfred Preferences → Remote, click + and choose Speedy Window Manager under Workflows. The page has tiles to arrange, push, switch, minimise and undo, and to move windows to another display.
+
+## Credits
+
+Window layouts are based on [Rectangle](https://github.com/rxhanson/Rectangle) by Ryan Hanson (MIT).</string>
 	<key>uidata</key>
 	<dict>
 		<key>0E235F4C-E946-42F2-BCB4-8FAD15288C7C</key>
