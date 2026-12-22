@@ -22,13 +22,15 @@ You also need macOS 14 Sonoma or later, and [Alfred](https://www.alfredapp.com) 
 
 Arrange the active window with a short code via the `wm` keyword. The window directly behind fills the space left over, and every other window stays where it is.
 
-![Two overlapping windows moving into halves, then thirds, and back](docs/demo.gif)
+![Alfred listing window layouts for wm](docs/images/wm.png)
 
 * <kbd>↩&#xFE0E;</kbd> Place the window and fill the gap.
 * <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd> Choose which window fills the gap.
 * <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd> Move only the active window, the same as `wp`.
 
 Try it with two windows. Run `wm l` for an even split, then `wm ftt` to give the front window two thirds of the display. Run `wm undo` twice to return to your original layout.
+
+![Two overlapping windows moving into halves, then thirds, and back](docs/demo.gif)
 
 Push only the active window into place with the `wp` keyword. It takes the same codes, and nothing fills the gap.
 
