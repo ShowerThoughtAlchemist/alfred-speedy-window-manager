@@ -2,6 +2,10 @@
 
 Version numbers follow `0.feature.fix` until the codes settle: the middle number goes up for new codes, settings or changed behaviour, the last one for fixes. 1.0.0 will be the first version whose codes are meant to stay put.
 
+## 0.5.2 (22 December 2026)
+
+- The workflow's About text, the README and the User Guide now follow Alfred's style guide: Setup first, then Usage, with shortcuts shown as keys. Nothing about how the workflow behaves has changed.
+
 ## 0.5.1 (21 December 2026)
 
 - Moving a window to another display with a layout (`wm md l`) no longer risks stopping partway when a window there can't fit its space.
