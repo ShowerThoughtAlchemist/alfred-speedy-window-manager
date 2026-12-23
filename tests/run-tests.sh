@@ -14,7 +14,7 @@ wm() { (cd workflow && "$bin" "$@") }
 
 # wm list: exact code first, md combos, word search
 for q a in l left-half r right-half c center ft first-third ctt center-two-thirds lqq second-fourth rqqq last-three-fourths \
-           tl top-left am almost-maximize max maximize up vhalf:top dwn vhalf:bottom md display:other mdr display:right \
+           tl top-left th top-half am almost-maximize max maximize up vhalf:top dwn vhalf:bottom md display:other mdr display:right \
            '?' help help help maxi maximize; do
   check "list $q" $a "$(wm list $q | get items.0.arg)"
 done
@@ -37,6 +37,13 @@ check "list m then md" display:other                "$(wm list m | get items.1.a
 check "list cp"       center-prominently            "$(wm list cp | get items.0.arg)"
 check "list c"        center                        "$(wm list c | get items.0.arg)"
 check "list top half" top-half "$(wm list 'top half' | get items.0.arg)"
+# th is Top Half's code; the thirds are still there underneath, and one more letter brings them back to the top
+check "th then thirds" yes "$(wm list th | grep -q 'first-third' && echo yes)"
+check "list thi"      first-third "$(wm list thi | get items.0.arg)"
+check "list t"        top-left    "$(wm list t | get items.0.arg)"
+check "md th"         display:other:top-half "$(wm list 'md th' | get items.0.arg)"
+check "md th name"    "Move to Other Display  ·  Top Half  (md th)" "$(wm list 'md th' | get items.0.title)"
+check "wp th"         top-half "$(wm list th push | get items.0.arg)"
 check "list centre half" center-half "$(wm list 'centre half' | get items.0.arg)"
 
 # British, Canadian and US spellings all find the same row
@@ -100,7 +107,7 @@ check "icons" "" "$(cd workflow && plutil -convert json -o - items.json >/dev/nu
 check "md combo icon" icons/md-right.png "$(wm list 'mdr ltt' | get items.0.icon.path)"
 
 # Typed codes to actions
-for c a in l left-half 'md ctt' display:other:center-two-thirds mdl display:left maximize maximize maximise maximize \
+for c a in l left-half th top-half 'md ctt' display:other:center-two-thirds mdl display:left maximize maximize maximise maximize \
          centre center 'make larger' larger nonsense '' vm '' '' ''; do
   check "resolve $c" "$a" "$(wm resolve "$c")"
 done

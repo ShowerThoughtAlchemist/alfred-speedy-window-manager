@@ -1,6 +1,11 @@
 # Changelog
 
-Version numbers follow `0.feature.fix` until the codes settle: the middle number goes up for new codes, settings or changed behaviour, the last one for fixes. 1.0.0 will be the first version whose codes are meant to stay put.
+From 1.0.0 the codes are meant to stay put. The first number goes up only if an existing code changes or goes away, the middle one for new codes, settings or changed behaviour, and the last one for fixes. Versions before 1.0.0 followed `0.feature.fix`.
+
+## 1.0.0 (23 December 2026)
+
+- The first stable version: every code in it is meant to stay put.
+- New code `th` for Top Half: `wm th` puts the window in the top half and the window behind fills the bottom half. It works with `wp` and after `md` too (`wm md th`). Typing "top half" still finds it.
 
 ## 0.5.2 (22 December 2026)
 

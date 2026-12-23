@@ -351,10 +351,11 @@
    }
   },
   {
-   "title": "Top Half",
+   "title": "Top Half  (th)",
    "subtitle": "The window behind fills the bottom half (⌘: choose the window · ⌥: no fill)",
    "arg": "top-half",
-   "match": "Top Half",
+   "match": "th Top Half",
+   "autocomplete": "th",
    "icon": {
     "path": "icons/top-half.png"
    }

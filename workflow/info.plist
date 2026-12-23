@@ -1436,7 +1436,7 @@ Arrange the active window with a short code via the `wm` keyword. The window dir
 
 These are the most useful codes. See them all with `wm ?`.
 
-* Halves: `l` `r`
+* Halves: `l` `r`, or `th` for the top
 * Thirds: `ft` `ct` `lt`
 * Two thirds: `ftt` `ctt` `ltt`
 * Quarters: `lq` `lqq` `lqqq` `rq` `rqq` `rqqq`
@@ -1882,7 +1882,7 @@ Window layouts are based on [Rectangle](https://github.com/rxhanson/Rectangle) b
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>0.5.2</string>
+	<string>1.0.0</string>
 	<key>webaddress</key>
 	<string>https://github.com/ShowerThoughtAlchemist/alfred-speedy-window-manager</string>
 </dict>

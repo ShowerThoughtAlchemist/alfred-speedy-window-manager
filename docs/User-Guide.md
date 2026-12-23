@@ -41,6 +41,7 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 - **tl / tr / bl / br** = corners: top-left, top-right, bottom-left, bottom-right.
 - **md** = move display. Add a direction: `mdl` left, `mdr` right, `mdu` up, `mdd` down. Then add any layout code if you like: `md l`, `mdr ltt`.
 - **md + v / a** = move display, with a group of windows: **v** the visible ones, **a** all of them. A last letter says what happens to the windows already there: **s** swap them over here, **m** minimise them to the Dock, or nothing (they stay underneath). So `mdvs` is move display, visible, swap, and `mdam` is move display, all, minimise.
+- **th** = top half, the full width of the screen.
 - **up / dwn** = top or bottom half, keeping the window's width.
 - **c** = centre. **cp** = centre prominently. **am** = almost maximise. **max** = maximise. **mh** = maximise height. **nd / pd** = next / previous display.
 - **vm** = view minimised windows.
@@ -67,6 +68,7 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 | `rqq` | Second quarter from the right | A window takes the right quarter, the next one the left half |
 | `rqqq` | Right three quarters | A window takes the left quarter |
 | `tl` `tr` `bl` `br` | That corner quarter | Nothing |
+| `th` | Top half, full width | A window takes the bottom half |
 | `up` | Top half, same width | A window takes the bottom half, same width |
 | `dwn` | Bottom half, same width | A window takes the top half, same width |
 | `am` | 90% of the screen, centred | Nothing |
@@ -80,9 +82,9 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 | `md` + code | That layout on the new display | The top window there takes the rest. The window behind fills the old display. |
 | `mdv` `mdvs` `mdvm` `mda` `mdas` `mdam` | Move or swap every visible window, or every window, with the other display (see Moving between displays) | Set by the code |
 
-Named actions have no code. Type part of the name: `wm top half`, `wm centre half`, `wm sixth`, `wm smaller`, `wm bigger`, `wm minimise`, `wm undo`, `wm move left`, `wm tile`, `wm cascade`. Any spelling works: centre or center, maximise or maximize, minimise or minimize.
+Named actions have no code. Type part of the name: `wm bottom half`, `wm centre half`, `wm sixth`, `wm smaller`, `wm bigger`, `wm minimise`, `wm undo`, `wm move left`, `wm tile`, `wm cascade`. Any spelling works: centre or center, maximise or maximize, minimise or minimize.
 
-- **Top Half / Bottom Half** fill the other half. **Centre Half** fills both sides, like the other middle layouts. Everything else in this list fills nothing.
+- **Bottom Half** fills the other half. **Centre Half** fills both sides, like the other middle layouts. Everything else in this list fills nothing.
 - **Undo** puts back every window the last action moved (the placed window and any that filled the gap). Run it again to go back further, up to 20 steps. It also undoes Minimise and bringing a window back with `vm`. With nothing left to undo, you hear a short low "nope" sound.
 - **Tile All** lays out every window on this display in a grid.
 - **Cascade All** fans out every window on this display. **Cascade Active App** does the same for the front app's windows.

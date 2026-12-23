@@ -70,7 +70,7 @@ Type `wm`, a space and the code. The keywords stand for **w**indow **m**ove, **w
 | `wm mda` / `mdas` / `mdam` | Every window on this display, layout scaled to fit | Every window there: `mda` leaves them underneath, `mdas` swaps them over here (a full swap), `mdam` sends them to the Dock |
 | `wm vm` / `wm vm mail` | Lists minimised windows (add a word to filter by app or title). <kbd>↩&#xFE0E;</kbd> brings one back | – |
 | `wm undo` | Puts back every window the last action moved | – |
-| `wm top half` / `wm bottom half` | Top / bottom half, full width | The other half |
+| `wm th` / `wm bottom half` | Top / bottom half, full width | `th`: bottom half. `bottom half`: top half |
 | `wm centre half` | The middle half | Both sides\* |
 | `wm sixth` | Six sixths: Top Left Sixth to Bottom Right Sixth | – |
 | `wm smaller` / `wm bigger` | 30 px smaller / bigger; edges against the screen stay there | – |

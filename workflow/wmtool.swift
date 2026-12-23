@@ -647,6 +647,7 @@ let layoutCodes: [String: String] = [
   "ftt": "first-two-thirds", "ctt": "center-two-thirds", "ltt": "last-two-thirds",
   "lq": "first-fourth", "lqq": "second-fourth", "lqqq": "first-three-fourths",
   "rq": "last-fourth", "rqq": "third-fourth", "rqqq": "last-three-fourths",
+  "th": "top-half",
 ]
 let mdDirs: [String: String] = ["md": "other", "mdl": "left", "mdr": "right", "mdu": "up", "mdd": "down"]
 
