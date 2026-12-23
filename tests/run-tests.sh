@@ -44,6 +44,54 @@ check "list t"        top-left    "$(wm list t | get items.0.arg)"
 check "md th"         display:other:top-half "$(wm list 'md th' | get items.0.arg)"
 check "md th name"    "Move to Other Display  ·  Top Half  (md th)" "$(wm list 'md th' | get items.0.title)"
 check "wp th"         top-half "$(wm list th push | get items.0.arg)"
+# Every layout has a code. Each code, second spelling and md combination finds its own row first.
+for q a in bh bottom-half ch center-half lh left-half rh right-half tlq top-left trq top-right blq bottom-left brq bottom-right BRQ bottom-right \
+           tls top-left-sixth tcs top-center-sixth trs top-right-sixth bls bottom-left-sixth bcs bottom-center-sixth brs bottom-right-sixth \
+           ta tile-all ca cascade-all caa cascade-active-app; do
+  check "list $q" $a "$(wm list $q | get items.0.arg)"
+  check "resolve $q" $a "$(wm resolve $q)"
+done
+for q a in 'md bh' display:other:bottom-half 'mdl ch' display:left:center-half 'md lh' display:other:left-half 'md tl' display:other:top-left \
+           'mdr brq' display:right:bottom-right 'mdu tcs' display:up:top-center-sixth 'mdd left-half' display:down:left-half; do
+  check "list $q" $a "$(wm list "$q" | get items.0.arg)"
+done
+check "md only layouts" "" "$(wm list 'md max' | get items.0.arg | grep '^display:other:')"
+check "md corner name"  "Move to Other Display  ·  Bottom Right Quarter  (md brq)" "$(wm list 'md brq' | get items.0.title)"
+check "md corner sub"   "The window behind fills this display (⌥: it stays put)" "$(wm list 'md brq' | get items.0.subtitle)"
+check "md half sub"     "The top window there takes the rest; the window behind fills this display (⌥: it stays put)" "$(wm list 'md bh' | get items.0.subtitle)"
+check "wp md corner"    "Moves only this window; the window behind stays put" "$(wm list 'md brq' push | get items.0.subtitle)"
+check "spot corner"     "2880 745 960 720" "$(wm spot bottom-right '1920 25 1920 1440')"
+check "spot sixth"      "2560 25 640 720"  "$(wm spot top-center-sixth '1920 25 1920 1440')"
+# No two codes clash, every code opens its own row, and only actions that aren't layouts go without one
+check "codes" "ok" "$(cd workflow && python3 -I - "$bin" <<'PY'
+import json, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+items = json.load(open("items.json"))["items"]
+second = dict(re.findall(r'"(\w+)": "(\w+)"', re.search(r"let otherCodes.*?= \[(.*?)\]", open("wmtool.swift").read()).group(1)))
+codes = {}
+bad = []
+for i in items:
+    c = i.get("autocomplete", "").strip()
+    if not c: continue
+    if c in codes: bad.append("twice: " + c)
+    codes[c] = i
+    if "(" + c not in i["title"]: bad.append("not in title: " + c)
+for s, c in second.items():
+    if s in codes: bad.append("second spelling is also a code: " + s)
+    if c not in codes: bad.append("second spelling of nothing: " + s)
+    elif " / " + s + ")" not in codes[c]["title"]: bad.append("not in title: " + s)
+want = {c: i["arg"] for c, i in codes.items() if i.get("arg")}
+want.update({s: codes[c]["arg"] for s, c in second.items()})
+top = lambda q: json.loads(subprocess.run([sys.argv[1], "list", q], capture_output=True).stdout)["items"][0].get("arg")
+with ThreadPoolExecutor(4) as pool:
+    for (q, a), got in zip(want.items(), pool.map(top, want)):
+        if got != a: bad.append(f"{q} opens {got}")
+plain = {i.get("arg") for i in items if not i.get("autocomplete")}
+plain -= {"minimize", "smaller", "larger", "undo", "move-left", "move-right", "move-up", "move-down"}
+bad += ["no code: " + str(a) for a in plain]
+print("; ".join(bad) or "ok")
+PY
+)"
 check "list centre half" center-half "$(wm list 'centre half' | get items.0.arg)"
 
 # British, Canadian and US spellings all find the same row

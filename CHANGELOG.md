@@ -2,6 +2,15 @@
 
 From 1.0.0 the codes are meant to stay put. The first number goes up only if an existing code changes or goes away, the middle one for new codes, settings or changed behaviour, and the last one for fixes. Versions before 1.0.0 followed `0.feature.fix`.
 
+## 1.1.0 (23 December 2026)
+
+- Every layout now has a short code. All the codes from 1.0.0 still do the same thing.
+  - Halves: `bh` for Bottom Half and `ch` for Centre Half, alongside `th`.
+  - Sixths: `tls`, `tcs`, `trs`, `bls`, `bcs` and `brs` (top or bottom, then left, centre or right, then s for sixth).
+  - `ta` tiles every window, `ca` cascades them all and `caa` cascades the active app's.
+- Some layouts have a second spelling, so all the halves can end in h and all the quarters in q: `lh` and `rh` for `l` and `r`, and `tlq`, `trq`, `blq` and `brq` for `tl`, `tr`, `bl` and `br`.
+- Corners, sixths and the new halves work after `md` too, such as `wm md brq` for the bottom-right quarter of your other display.
+
 ## 1.0.0 (23 December 2026)
 
 - The first stable version: every code in it is meant to stay put.

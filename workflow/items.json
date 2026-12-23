@@ -1,20 +1,20 @@
 {
  "items": [
   {
-   "title": "Left Half  (l)",
+   "title": "Left Half  (l / lh)",
    "subtitle": "The window behind fills the right half (⌘: choose the window · ⌥: no fill)",
    "arg": "left-half",
-   "match": "l Left Half",
+   "match": "l lh Left Half",
    "autocomplete": "l",
    "icon": {
     "path": "icons/left-half.png"
    }
   },
   {
-   "title": "Right Half  (r)",
+   "title": "Right Half  (r / rh)",
    "subtitle": "The window behind fills the left half (⌘: choose the window · ⌥: no fill)",
    "arg": "right-half",
-   "match": "r Right Half",
+   "match": "r rh Right Half",
    "autocomplete": "r",
    "icon": {
     "path": "icons/right-half.png"
@@ -211,46 +211,6 @@
    }
   },
   {
-   "title": "Top Left  (tl)",
-   "subtitle": "Top-left quarter",
-   "arg": "top-left",
-   "match": "tl Top Left",
-   "autocomplete": "tl",
-   "icon": {
-    "path": "icons/top-left.png"
-   }
-  },
-  {
-   "title": "Top Right  (tr)",
-   "subtitle": "Top-right quarter",
-   "arg": "top-right",
-   "match": "tr Top Right",
-   "autocomplete": "tr",
-   "icon": {
-    "path": "icons/top-right.png"
-   }
-  },
-  {
-   "title": "Bottom Left  (bl)",
-   "subtitle": "Bottom-left quarter",
-   "arg": "bottom-left",
-   "match": "bl Bottom Left",
-   "autocomplete": "bl",
-   "icon": {
-    "path": "icons/bottom-left.png"
-   }
-  },
-  {
-   "title": "Bottom Right  (br)",
-   "subtitle": "Bottom-right quarter",
-   "arg": "bottom-right",
-   "match": "br Bottom Right",
-   "autocomplete": "br",
-   "icon": {
-    "path": "icons/bottom-right.png"
-   }
-  },
-  {
    "title": "Next Display  (nd)",
    "subtitle": "Next display, same relative place and size",
    "arg": "next-display",
@@ -351,6 +311,46 @@
    }
   },
   {
+   "title": "Top Left Quarter  (tl / tlq)",
+   "subtitle": "Top-left quarter",
+   "arg": "top-left",
+   "match": "tl tlq Top Left Quarter",
+   "autocomplete": "tl",
+   "icon": {
+    "path": "icons/top-left.png"
+   }
+  },
+  {
+   "title": "Top Right Quarter  (tr / trq)",
+   "subtitle": "Top-right quarter",
+   "arg": "top-right",
+   "match": "tr trq Top Right Quarter",
+   "autocomplete": "tr",
+   "icon": {
+    "path": "icons/top-right.png"
+   }
+  },
+  {
+   "title": "Bottom Left Quarter  (bl / blq)",
+   "subtitle": "Bottom-left quarter",
+   "arg": "bottom-left",
+   "match": "bl blq Bottom Left Quarter",
+   "autocomplete": "bl",
+   "icon": {
+    "path": "icons/bottom-left.png"
+   }
+  },
+  {
+   "title": "Bottom Right Quarter  (br / brq)",
+   "subtitle": "Bottom-right quarter",
+   "arg": "bottom-right",
+   "match": "br brq Bottom Right Quarter",
+   "autocomplete": "br",
+   "icon": {
+    "path": "icons/bottom-right.png"
+   }
+  },
+  {
    "title": "Top Half  (th)",
    "subtitle": "The window behind fills the bottom half (⌘: choose the window · ⌥: no fill)",
    "arg": "top-half",
@@ -361,10 +361,11 @@
    }
   },
   {
-   "title": "Bottom Half",
+   "title": "Bottom Half  (bh)",
    "subtitle": "The window behind fills the top half (⌘: choose the window · ⌥: no fill)",
    "arg": "bottom-half",
-   "match": "Bottom Half",
+   "match": "bh Bottom Half",
+   "autocomplete": "bh",
    "icon": {
     "path": "icons/bottom-half.png"
    }
@@ -390,64 +391,71 @@
    }
   },
   {
-   "title": "Centre Half",
+   "title": "Centre Half  (ch)",
    "subtitle": "The window behind fills the right side, the next one the left (⌘: choose the window · ⌥: no fill)",
    "arg": "center-half",
-   "match": "Centre Half",
+   "match": "ch Centre Half",
+   "autocomplete": "ch",
    "icon": {
     "path": "icons/center-half.png"
    }
   },
   {
-   "title": "Top Left Sixth",
+   "title": "Top Left Sixth  (tls)",
    "subtitle": "Top left sixth",
    "arg": "top-left-sixth",
-   "match": "Top Left Sixth",
+   "match": "tls Top Left Sixth",
+   "autocomplete": "tls",
    "icon": {
     "path": "icons/top-left-sixth.png"
    }
   },
   {
-   "title": "Top Centre Sixth",
+   "title": "Top Centre Sixth  (tcs)",
    "subtitle": "Top centre sixth",
    "arg": "top-center-sixth",
-   "match": "Top Centre Sixth",
+   "match": "tcs Top Centre Sixth",
+   "autocomplete": "tcs",
    "icon": {
     "path": "icons/top-center-sixth.png"
    }
   },
   {
-   "title": "Top Right Sixth",
+   "title": "Top Right Sixth  (trs)",
    "subtitle": "Top right sixth",
    "arg": "top-right-sixth",
-   "match": "Top Right Sixth",
+   "match": "trs Top Right Sixth",
+   "autocomplete": "trs",
    "icon": {
     "path": "icons/top-right-sixth.png"
    }
   },
   {
-   "title": "Bottom Left Sixth",
+   "title": "Bottom Left Sixth  (bls)",
    "subtitle": "Bottom left sixth",
    "arg": "bottom-left-sixth",
-   "match": "Bottom Left Sixth",
+   "match": "bls Bottom Left Sixth",
+   "autocomplete": "bls",
    "icon": {
     "path": "icons/bottom-left-sixth.png"
    }
   },
   {
-   "title": "Bottom Centre Sixth",
+   "title": "Bottom Centre Sixth  (bcs)",
    "subtitle": "Bottom centre sixth",
    "arg": "bottom-center-sixth",
-   "match": "Bottom Centre Sixth",
+   "match": "bcs Bottom Centre Sixth",
+   "autocomplete": "bcs",
    "icon": {
     "path": "icons/bottom-center-sixth.png"
    }
   },
   {
-   "title": "Bottom Right Sixth",
+   "title": "Bottom Right Sixth  (brs)",
    "subtitle": "Bottom right sixth",
    "arg": "bottom-right-sixth",
-   "match": "Bottom Right Sixth",
+   "match": "brs Bottom Right Sixth",
+   "autocomplete": "brs",
    "icon": {
     "path": "icons/bottom-right-sixth.png"
    }
@@ -546,28 +554,31 @@
    }
   },
   {
-   "title": "Tile All Windows",
+   "title": "Tile All Windows  (ta = tile all)",
    "subtitle": "Every window on this display in a grid",
    "arg": "tile-all",
-   "match": "Tile All Windows",
+   "match": "ta Tile All Windows",
+   "autocomplete": "ta",
    "icon": {
     "path": "icons/tile-all.png"
    }
   },
   {
-   "title": "Cascade All Windows",
+   "title": "Cascade All Windows  (ca = cascade all)",
    "subtitle": "Fan out every window on this display",
    "arg": "cascade-all",
-   "match": "Cascade All Windows",
+   "match": "ca Cascade All Windows",
+   "autocomplete": "ca",
    "icon": {
     "path": "icons/cascade-all.png"
    }
   },
   {
-   "title": "Cascade Active App",
+   "title": "Cascade Active App  (caa)",
    "subtitle": "Fan out this app's windows on this display",
    "arg": "cascade-active-app",
-   "match": "Cascade Active App",
+   "match": "caa Cascade Active App",
+   "autocomplete": "caa",
    "icon": {
     "path": "icons/cascade-active-app.png"
    }

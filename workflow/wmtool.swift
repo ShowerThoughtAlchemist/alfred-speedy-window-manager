@@ -641,14 +641,10 @@ func undo() {
 }
 
 // MARK: move to display, with backfill
-// Short layout codes usable after md (e.g. `wm md l`, `wm mdr ltt`).
-let layoutCodes: [String: String] = [
-  "l": "left-half", "r": "right-half", "ft": "first-third", "ct": "center-third", "lt": "last-third",
-  "ftt": "first-two-thirds", "ctt": "center-two-thirds", "ltt": "last-two-thirds",
-  "lq": "first-fourth", "lqq": "second-fourth", "lqqq": "first-three-fourths",
-  "rq": "last-fourth", "rqq": "third-fourth", "rqqq": "last-three-fourths",
-  "th": "top-half",
-]
+// Codes with a second spelling, so halves can all end in h and quarters in q. Every other code is in items.json.
+let otherCodes: [String: String] = ["lh": "l", "rh": "r", "tlq": "tl", "trq": "tr", "blq": "bl", "brq": "br"]
+// The layouts that can follow md (e.g. `wm md l`, `wm mdr ltt`, `wm md brq`): halves, thirds, quarters, corners and sixths.
+func followsMd(_ action: String) -> Bool { spans[action] != nil || corners[action] != nil || sixths[action] != nil }
 let mdDirs: [String: String] = ["md": "other", "mdl": "left", "mdr": "right", "mdu": "up", "mdd": "down"]
 
 // arg "display[:dir[:layout]]". dir: other | left | right | up | down.
@@ -729,6 +725,8 @@ func moveTo(_ target: Int, backfill: Bool, layout: String? = nil) {
     } else {
       setFrame(w, pid: pid, rect, from: fb, keepIn: vt)
     }
+  } else if let l = layout, corners[l] != nil || sixths[l] != nil, let r = singleRect(l, fb, vt) { // nothing fills the rest
+    setFrame(w, pid: pid, grown(r, in: vt, others: neighbours(target, besides: pid, at: fb), spacing: gap), from: fb, keepIn: vt)
   } else {
     setFrame(w, pid: pid, rect, from: fb, keepIn: vt)
   }
@@ -896,16 +894,17 @@ func rank(_ query: String) -> [[String: Any]] {
   let all = loadItems()
   if q.isEmpty { return all }
   var out: [[String: Any]] = []
+  let code = { (i: [String: Any]) in (i["autocomplete"] as? String ?? "").lowercased() }
+  let coded = { (c: String) in all.first { code($0) == otherCodes[c] ?? c }?["arg"] as? String }
   let parts = q.split(separator: " ").map(String.init)
-  if parts.count == 2, let dir = mdDirs[parts[0]], let action = layoutCodes[parts[1]] ?? (spans[parts[1]] != nil ? parts[1] : nil) {
+  if parts.count == 2, let dir = mdDirs[parts[0]], case let action = coded(parts[1]) ?? parts[1], followsMd(action) {
     let destination = dir == "other" ? "Other Display" : dir == "up" ? "Display Above" : dir == "down" ? "Display Below" : pretty(dir) + " Display"
     let layout = all.first { $0["arg"] as? String == action }.map(name) ?? pretty(action)
     out.append(["title": "Move to \(destination)  ·  \(layout)  (\(q))",
-                "subtitle": "The top window there takes the rest; the window behind fills this display (⌥: it stays put)",
+                "subtitle": (spans[action] != nil ? "The top window there takes the rest; the window" : "The window") + " behind fills this display (⌥: it stays put)",
                 "arg": "display:\(dir):\(action)", "autocomplete": q,
                 "icon": ["path": dir == "other" ? "icons/md.png" : "icons/md-\(dir).png"]])
   }
-  let code = { (i: [String: Any]) in (i["autocomplete"] as? String ?? "").lowercased() }
   var used = Set<Int>()
   let take = { (test: ([String: Any]) -> Bool) -> [[String: Any]] in
     var r: [[String: Any]] = []
@@ -913,7 +912,7 @@ func rank(_ query: String) -> [[String: Any]] {
     return r
   }
   let words = text.split(separator: " ").map(String.init)
-  out += take { code($0) == q }
+  out += take { code($0) == otherCodes[q] ?? q }
   out += take { !code($0).isEmpty && code($0).hasPrefix(q) }
   out += take { ($0["title"] as? String ?? "").lowercased().hasPrefix(text) }
   out += take { i in
@@ -937,7 +936,7 @@ func list(_ query: String, push: Bool = false) {
       let a = i["arg"] as? String ?? ""
       guard !own.contains(a), !a.hasPrefix("group:") else { return i }
       i["subtitle"] = !a.hasPrefix("display") ? "Moves only this window"
-        : a.split(separator: ":").count > 2 ? "The window behind stays put; the top window there still takes the rest"
+        : spans[a.split(separator: ":").last.map(String.init) ?? ""] != nil ? "The window behind stays put; the top window there still takes the rest"
         : "Moves only this window; the window behind stays put"
       return i
     }
@@ -1524,6 +1523,10 @@ case "scaled" where args.count == 5: // tests: scaled <window> <from area> <to a
 case "grow" where args.count == 5: // tests: grow <layout x y w h> <usable area> "<x y w h>, …" (the other windows)
   if let r = rect(a2[...]), let v = rect(args[3][...]) {
     let o = grown(r, in: v, others: args[4].split(separator: ",").compactMap(rect), spacing: 0)
+    print([o.minX, o.minY, o.width, o.height].map { String(Int($0.rounded())) }.joined(separator: " "))
+  }
+case "spot" where args.count == 4: // tests: spot <corner or sixth> <usable area>: where that layout goes
+  if let v = rect(args[3][...]), let o = singleRect(a2, v, v) {
     print([o.minX, o.minY, o.width, o.height].map { String(Int($0.rounded())) }.joined(separator: " "))
   }
 case "lift" where args.count == 4: // tests: lift <window x y w h> <highest top>: where its top goes, or "stays"

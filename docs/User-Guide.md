@@ -35,15 +35,17 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 
 - **wm / wp / ws** = window move, window push, window switch: the three keywords.
 - **l / r** = left / right. `l` is the left half, `r` the right half.
+- **h** = half, at the full width or height of the screen. Say which half first: `th` top, `bh` bottom, `ch` centre. `lh` and `rh` work too, and do the same as `l` and `r`.
 - **t** = third. Put **f**, **c** or **l** in front for first, centre or last: `ft`, `ct`, `lt`.
 - **tt** = two thirds. Double the t: `ftt`, `ctt`, `ltt`.
 - **q** = quarter, starting from a side. `lq` is the left quarter. `lqq` steps one quarter in. `lqqq` is three quarters wide. The same goes from the right: `rq`, `rqq`, `rqqq`.
-- **tl / tr / bl / br** = corners: top-left, top-right, bottom-left, bottom-right.
-- **md** = move display. Add a direction: `mdl` left, `mdr` right, `mdu` up, `mdd` down. Then add any layout code if you like: `md l`, `mdr ltt`.
+- **tl / tr / bl / br** = corners: top-left, top-right, bottom-left, bottom-right. Each is a quarter of the screen, so you can add the q if you like: `tlq`, `trq`, `blq`, `brq`.
+- **s** = sixth. Top or bottom first, then left, centre or right: `tls`, `tcs`, `trs`, `bls`, `bcs`, `brs`.
+- **md** = move display. Add a direction: `mdl` left, `mdr` right, `mdu` up, `mdd` down. Then add any half, third, quarter, corner or sixth if you like: `md l`, `mdr ltt`, `md brq`.
 - **md + v / a** = move display, with a group of windows: **v** the visible ones, **a** all of them. A last letter says what happens to the windows already there: **s** swap them over here, **m** minimise them to the Dock, or nothing (they stay underneath). So `mdvs` is move display, visible, swap, and `mdam` is move display, all, minimise.
-- **th** = top half, the full width of the screen.
 - **up / dwn** = top or bottom half, keeping the window's width.
 - **c** = centre. **cp** = centre prominently. **am** = almost maximise. **max** = maximise. **mh** = maximise height. **nd / pd** = next / previous display.
+- **ta** = tile all. **ca** = cascade all. **caa** = cascade active app.
 - **vm** = view minimised windows.
 
 ## Every code
@@ -52,8 +54,11 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 
 | Code | What moves where | What fills the gap |
 |---|---|---|
-| `l` | Front window to the left half | A window takes the right half |
-| `r` | Front window to the right half | A window takes the left half |
+| `l` or `lh` | Front window to the left half | A window takes the right half |
+| `r` or `rh` | Front window to the right half | A window takes the left half |
+| `th` | Top half, full width | A window takes the bottom half |
+| `bh` | Bottom half, full width | A window takes the top half |
+| `ch` | Centre half | A window takes the right quarter, the next one the left quarter |
 | `c` | Centred, same size | Nothing |
 | `ft` | First third | A window takes the right two thirds |
 | `ct` | Centre third | A window takes the right third, the next one the left third |
@@ -67,8 +72,9 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 | `rq` | Right quarter | A window takes the left three quarters |
 | `rqq` | Second quarter from the right | A window takes the right quarter, the next one the left half |
 | `rqqq` | Right three quarters | A window takes the left quarter |
-| `tl` `tr` `bl` `br` | That corner quarter | Nothing |
-| `th` | Top half, full width | A window takes the bottom half |
+| `tl` `tr` `bl` `br` or `tlq` `trq` `blq` `brq` | That corner quarter | Nothing |
+| `tls` `tcs` `trs` | Top-left, top-centre or top-right sixth | Nothing |
+| `bls` `bcs` `brs` | Bottom-left, bottom-centre or bottom-right sixth | Nothing |
 | `up` | Top half, same width | A window takes the bottom half, same width |
 | `dwn` | Bottom half, same width | A window takes the top half, same width |
 | `am` | 90% of the screen, centred | Nothing |
@@ -79,15 +85,14 @@ Once you know the letters, you can guess most codes. In Alfred, codes whose lett
 | `nd` / `pd` | Next / previous display, same relative place and size | Nothing |
 | `md` | Other display, full size (see below for 3+ displays) | The window behind fills the old display |
 | `mdl` `mdr` `mdu` `mdd` | Display on that side, full size | The window behind fills the old display |
-| `md` + code | That layout on the new display | The top window there takes the rest. The window behind fills the old display. |
+| `md` + code | That half, third, quarter, corner or sixth on the new display | The top window there takes the rest (not after a corner or sixth). The window behind fills the old display. |
 | `mdv` `mdvs` `mdvm` `mda` `mdas` `mdam` | Move or swap every visible window, or every window, with the other display (see Moving between displays) | Set by the code |
 
-Named actions have no code. Type part of the name: `wm bottom half`, `wm centre half`, `wm sixth`, `wm smaller`, `wm bigger`, `wm minimise`, `wm undo`, `wm move left`, `wm tile`, `wm cascade`. Any spelling works: centre or center, maximise or maximize, minimise or minimize.
+Every layout has a code. A few actions that aren't layouts don't, so type part of the name: `wm smaller`, `wm bigger`, `wm minimise`, `wm undo`, `wm move left`. Names work for every other row too: `wm bottom half`, `wm sixth`, `wm tile`. Any spelling works: centre or center, maximise or maximize, minimise or minimize.
 
-- **Bottom Half** fills the other half. **Centre Half** fills both sides, like the other middle layouts. Everything else in this list fills nothing.
 - **Undo** puts back every window the last action moved (the placed window and any that filled the gap). Run it again to go back further, up to 20 steps. It also undoes Minimise and bringing a window back with `vm`. With nothing left to undo, you hear a short low "nope" sound.
-- **Tile All** lays out every window on this display in a grid.
-- **Cascade All** fans out every window on this display. **Cascade Active App** does the same for the front app's windows.
+- **Tile All** (`ta`) lays out every window on this display in a grid.
+- **Cascade All** (`ca`) fans out every window on this display. **Cascade Active App** (`caa`) does the same for the front app's windows.
 
 ## Pictures of the main layouts
 
@@ -147,6 +152,16 @@ Corners: `tl`, `tr`, `bl`, `br`
 └───────────┴───────────┘
 ```
 
+Sixths: `tls`, `tcs`, `trs`, `bls`, `bcs`, `brs`
+
+```
+┌───────┬───────┬───────┐
+│  tls  │  tcs  │  trs  │
+├───────┼───────┼───────┤
+│  bls  │  bcs  │  brs  │
+└───────┴───────┴───────┘
+```
+
 On a portrait display, thirds and two thirds run top to bottom instead.
 
 ## Filling the gap
@@ -163,7 +178,7 @@ By default your window gives way by up to 25% of the size you asked for. Past th
 
 A window that can't be as narrow as a middle layout (`ct` on Alfred Preferences, say) stays centred where the layout would be.
 
-Middle layouts (`ct`, `ctt`, `lqq`, `rqq`, Centre Half) leave a gap on each side. The window directly behind takes the right side and the next one back takes the left. With only one other window on the display, it takes the right side.
+Middle layouts (`ct`, `ctt`, `lqq`, `rqq`, `ch`) leave a gap on each side. The window directly behind takes the right side and the next one back takes the left. With only one other window on the display, it takes the right side.
 
 ## Modifiers
 
@@ -177,7 +192,7 @@ With <kbd>⌘</kbd><kbd>↩&#xFE0E;</kbd>:
 - Each row shows the app, the window title, and where the window sits with its size (e.g. "left, 960×1055"), so look-alike windows such as several Terminals are easy to tell apart.
 - Pick one and press <kbd>↩&#xFE0E;</kbd>. Press <kbd>esc</kbd> to leave the gap empty.
 - With only one other window on this display, there's nothing to choose: it fills the gap straight away.
-- On a middle layout (`ct`, `ctt`, `lqq`, `rqq`, Centre Half), the list fills the right side. The left side stays empty.
+- On a middle layout (`ct`, `ctt`, `lqq`, `rqq`, `ch`), the list fills the right side. The left side stays empty.
 
 With <kbd>⌥</kbd><kbd>↩&#xFE0E;</kbd>:
 
@@ -206,7 +221,7 @@ Search your other windows via the `ws` keyword. This display's windows come firs
 
 **A display on one side.** `mdl`, `mdr`, `mdu` and `mdd` go straight to the display on that side, with no list.
 
-**Add a layout.** Put any layout code after the move: `wm md l`, `wm mdr ltt`. The window takes that layout on the new display, and the top window already there takes the space left over.
+**Add a layout.** Put any half, third, quarter, corner or sixth after the move: `wm md l`, `wm mdr ltt`, `wm md brq`. The window takes that layout on the new display, and the top window already there takes the space left over. Corners and sixths leave the windows there where they are.
 
 **Move or swap several windows at once.** These move a group of windows from the display you're on. Each window keeps its place and size relative to the screen, scaled to fit the new one, and they land on top in the same order. With 3+ displays they pick the display the same way `wm md` does. They work the same with `wm` and `wp`, and `wm swap` lists both swaps.
 
